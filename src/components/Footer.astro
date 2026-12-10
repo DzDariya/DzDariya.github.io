@@ -1,0 +1,160 @@
+---
+import { projects } from '../data/projects';
+
+const cases = projects.filter((project) => project.kind === 'case');
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <p class="footer-kicker">
+        <span class="mono muted">Есть задача?</span>
+        <a
+          class="footer-kicker-link link-underline"
+          href="https://t.me/darya_f_ivanova"
+          target="_blank"
+          rel="noopener noreferrer">Написать в Telegram ↗</a
+        >
+      </p>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <span class="mono footer-label">Разделы</span>
+          <a href="/">Главная</a>
+          <a href="/projects/">Проекты</a>
+          <a href="/about/">Обо мне</a>
+          <a href="/#contacts">Контакты</a>
+        </div>
+        <div class="footer-col">
+          <span class="mono footer-label">Кейсы</span>
+          {cases.map((project) => <a href={`/projects/${project.slug}/`}>{project.title}</a>)}
+        </div>
+        <div class="footer-col">
+          <span class="mono footer-label">Связь</span>
+          <a href="https://t.me/darya_f_ivanova" target="_blank" rel="noopener noreferrer"
+            >Telegram ↗</a
+          >
+          <a href="https://github.com/DzDariya" target="_blank" rel="noopener noreferrer"
+            >GitHub ↗</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-base">
+      <span class="mono">© 2026</span>
+      <span class="mono footer-dirs">Сайты · Чат-боты · CRM · Mini Apps</span>
+      <a class="mono footer-up" href="#top">Наверх ↑</a>
+    </div>
+
+    <div class="footer-word">
+      <img
+        class="footer-logo"
+        src="/images/brand-lockup.webp"
+        alt="Дарья Иванова"
+        width="1638"
+        height="576"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: clip;
+    padding-top: clamp(56px, 8vw, 96px);
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(32px, 5vw, 80px);
+    justify-content: space-between;
+    padding-bottom: clamp(40px, 6vw, 72px);
+  }
+
+  .footer-kicker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    align-items: flex-start;
+  }
+
+  .footer-kicker-link {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.6rem);
+    line-height: 1.1;
+  }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(120px, auto));
+    gap: clamp(24px, 4vw, 64px);
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    align-items: flex-start;
+  }
+
+  .footer-label {
+    margin-bottom: 0.35rem;
+    color: var(--rose-text);
+  }
+
+  .footer-col a {
+    color: var(--muted);
+    font-size: 0.92rem;
+    transition: color 0.3s var(--ease);
+  }
+
+  .footer-col a:hover {
+    color: var(--paper);
+  }
+
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    justify-content: space-between;
+    padding-block: 1.2rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .footer-dirs {
+    color: var(--muted);
+  }
+
+  .footer-up:hover {
+    color: var(--paper);
+  }
+
+  .footer-word {
+    padding-top: clamp(20px, 3vw, 40px);
+    padding-bottom: clamp(16px, 2.5vw, 32px);
+  }
+
+  .footer-logo {
+    display: block;
+    width: clamp(200px, 24vw, 360px);
+    height: auto;
+  }
+
+  @media (max-width: 760px) {
+    .footer-cols {
+      grid-template-columns: repeat(2, minmax(110px, auto));
+    }
+
+    .footer-dirs {
+      display: none;
+    }
+  }
+</style>

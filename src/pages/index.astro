@@ -1,0 +1,725 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Marquee from '../components/Marquee.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { featuredProjects, projects } from '../data/projects';
+
+import crmQueue from '../assets/projects/aromatika-crm/queue.png';
+import paletteCover from '../assets/projects/palette-studio/cover.jpg';
+import pmOverview from '../assets/projects/pricemaster/overview.png';
+
+const title = 'Дарья Иванова - разработчик цифровых решений с использованием ИИ';
+const description =
+  'Сайты, чат-боты, CRM и мини-приложения: от идеи и структуры до работающего продукта. Портфолио проектов.';
+
+const directions = [
+  'Сайты',
+  'Чат-боты',
+  'CRM',
+  'Автоматизация',
+  'Mini Apps',
+  'Цифровые сервисы',
+];
+
+const services = [
+  {
+    num: '01',
+    title: 'Сайты',
+    text: 'Визитки, лендинги и многостраничные сайты для бизнеса и специалистов. Формы заявок, интеграция с Telegram, адаптив и понятная структура.',
+    tags: ['визитки', 'лендинги', 'многостраничные', 'Telegram-формы'],
+  },
+  {
+    num: '02',
+    title: 'Чат-боты',
+    text: 'Приём заявок, запись и бронирование, ответы на частые вопросы, автоматизация общения. При необходимости - база знаний и связка с другими инструментами.',
+    tags: ['заявки', 'запись', 'база знаний', 'интеграции'],
+  },
+  {
+    num: '03',
+    title: 'Цифровые продукты',
+    text: 'CRM, системы учёта, калькуляторы, трекеры, Telegram Mini Apps и внутренние инструменты под конкретный процесс.',
+    tags: ['CRM', 'учёт', 'Mini Apps', 'внутренние сервисы'],
+  },
+];
+
+const principles = [
+  { num: '01', text: 'Сначала сценарии, потом интерфейс' },
+  { num: '02', text: 'Меньше лишних шагов' },
+  { num: '03', text: 'Визуал - часть продукта' },
+  { num: '04', text: 'Готово значит проверено' },
+];
+
+const steps = [
+  { num: '01', title: 'Обсуждение', text: 'Разбираемся в задаче, пожеланиях и ограничениях.' },
+  { num: '02', title: 'Проработка', text: 'Идея, структура, сценарии и функциональность.' },
+  { num: '03', title: 'Техническое задание', text: 'Фиксируем объём и требования.' },
+  { num: '04', title: 'Разработка', text: 'Собираю продукт с использованием ИИ-инструментов.' },
+  { num: '05', title: 'Проверка', text: 'Тестирую, исправляю недочёты, проверяю сценарии.' },
+  { num: '06', title: 'Передача', text: 'Отдаю готовый рабочий продукт.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Дарья Иванова',
+  url: 'https://dzdariya.github.io/',
+  jobTitle: 'Разработчик цифровых решений с использованием ИИ',
+  sameAs: ['https://github.com/DzDariya', 'https://t.me/darya_f_ivanova'],
+};
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow mono">
+          <span>Дарья Иванова</span>
+          <span>Портфолио · 2026</span>
+        </p>
+
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-line" style="--i:0"><span>Разработчик</span></span>
+          <span class="hero-line" style="--i:1"><span>цифровых</span></span>
+          <span class="hero-line" style="--i:2"><span>решений</span></span>
+          <span class="hero-line" style="--i:3"
+            ><span>с использованием <em>ИИ</em></span></span
+          >
+        </h1>
+
+        <p class="hero-sub">
+          Создаю сайты, чат-ботов и приложения - от идеи и структуры до работающего
+          продукта.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn btn--primary"
+            href="https://t.me/darya_f_ivanova"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Обсудить проект <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn--ghost" href="/projects/">
+            Посмотреть проекты <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-hero-visual aria-hidden="true">
+        <span class="hero-mark mono">01 / 06</span>
+        <span class="hero-cross hero-cross--a">+</span>
+        <span class="hero-cross hero-cross--b">+</span>
+
+        <figure class="hero-shot hero-shot--a" style="--depth: 16; --rot: -3deg">
+          <Image
+            src={crmQueue}
+            alt=""
+            widths={[420, 640, 860]}
+            sizes="(max-width: 760px) 70vw, 28vw"
+            loading="eager"
+          />
+          <figcaption class="mono">aromatika-crm / queue</figcaption>
+        </figure>
+
+        <figure class="hero-shot hero-shot--b" style="--depth: -11; --rot: 4deg">
+          <Image
+            src={paletteCover}
+            alt=""
+            widths={[320, 480, 640]}
+            sizes="(max-width: 760px) 48vw, 18vw"
+            loading="eager"
+          />
+          <figcaption class="mono">palette-studio / cover</figcaption>
+        </figure>
+
+        <figure class="hero-shot hero-shot--c" style="--depth: 24; --rot: -1deg">
+          <Image
+            src={pmOverview}
+            alt=""
+            widths={[380, 560, 760]}
+            sizes="(max-width: 760px) 60vw, 24vw"
+            loading="eager"
+          />
+          <figcaption class="mono">pricemaster / overview</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <Marquee items={directions} />
+
+  <section class="section services-section" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <SectionHead index="02" title="Чем могу помочь" />
+      <p class="section-lead" data-reveal>
+        Три направления - один подход: понять задачу, продумать логику, собрать и
+        довести до рабочего состояния.
+      </p>
+
+      <div class="services">
+        {services.map((service, index) => (
+          <article class="service" data-reveal style={`--i:${index}`}>
+            <span class="service-num mono">{service.num}</span>
+            <h3 class="service-title">{service.title}</h3>
+            <p class="service-text">{service.text}</p>
+            <ul class="tags service-tags" aria-label="Что входит">
+              {service.tags.map((tag) => <li class="tag">{tag}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-title">
+    <div class="container">
+      <SectionHead index="03" title="Избранные проекты" />
+      <p class="section-lead" data-reveal>
+        Три продукта, которые лучше всего показывают путь от задачи до работающего
+        инструмента.
+      </p>
+
+      <div class="featured-grid">
+        <div class="featured-main">
+          <ProjectCard project={featuredProjects[0]} variant="feature" eager />
+        </div>
+        <div class="featured-cell">
+          <ProjectCard project={featuredProjects[1]} />
+        </div>
+        <div class="featured-cell">
+          <ProjectCard project={featuredProjects[2]} />
+        </div>
+      </div>
+
+      <div class="featured-more" data-reveal>
+        <a class="link-arrow" href="/projects/">
+          Все {projects.length} проектов <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section approach" aria-labelledby="approach-title">
+    <div class="container approach-grid">
+      <div class="approach-main">
+        <SectionHead index="04" title="Подход" />
+        <p class="approach-lead" data-reveal>
+          Сначала разбираюсь в задаче: для кого продукт, какие сценарии важны, что
+          действительно нужно.
+        </p>
+        <p class="approach-text" data-reveal style="--i:1">
+          Затем проектирую структуру и логику, собираю интерфейс, проверяю результат и
+          довожу продукт до рабочего состояния. ИИ ускоряет разработку, но не заменяет
+          решения: постановка задачи, выбор решений, проверка и ответственность за
+          итоговый продукт - на мне.
+        </p>
+      </div>
+
+      <ol class="principles" aria-label="Принципы работы">
+        {principles.map((principle, index) => (
+          <li data-reveal style={`--i:${index}`}>
+            <span class="mono principle-num">{principle.num}</span>
+            <span class="principle-text">{principle.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="process-title">
+    <div class="container">
+      <SectionHead index="05" title="Этапы работы" />
+      <p class="section-lead" data-reveal>
+        Можно прийти с готовым техническим заданием - или только с идеей.
+      </p>
+
+      <ol class="process">
+        {steps.map((step, index) => (
+          <li class="process-step" data-reveal style={`--i:${index}`}>
+            <span class="process-num mono">{step.num}</span>
+            <h3 class="process-title">{step.title}</h3>
+            <p class="process-text">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <ContactCta index="06" />
+
+  <script>
+    const initHero = () => {
+      const visual = document.querySelector<HTMLElement>('[data-hero-visual]');
+      if (!visual || visual.dataset.heroInit) return;
+      visual.dataset.heroInit = 'true';
+
+      const finePointer = window.matchMedia('(pointer: fine)').matches;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!finePointer || reduced) return;
+
+      visual.addEventListener('pointermove', (event) => {
+        const rect = visual.getBoundingClientRect();
+        const dx = (event.clientX - rect.left) / rect.width - 0.5;
+        const dy = (event.clientY - rect.top) / rect.height - 0.5;
+        visual.style.setProperty('--dx', dx.toFixed(3));
+        visual.style.setProperty('--dy', dy.toFixed(3));
+      });
+
+      visual.addEventListener('pointerleave', () => {
+        visual.style.setProperty('--dx', '0');
+        visual.style.setProperty('--dy', '0');
+      });
+    };
+
+    initHero();
+    document.addEventListener('astro:page-load', initHero);
+  </script>
+</BaseLayout>
+
+<style>
+  /* ── HERO ─────────────────────────────────────────────────────────── */
+
+  .hero {
+    padding-block: clamp(36px, 6vw, 80px) clamp(36px, 5vw, 72px);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    justify-content: space-between;
+    margin-bottom: clamp(24px, 4vw, 44px);
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  .hero-eyebrow span:first-child {
+    color: var(--paper);
+  }
+
+  .hero-title {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 8vw, 4.6rem);
+    line-height: 0.98;
+  }
+
+  .hero-line {
+    display: block;
+    overflow: hidden;
+  }
+
+  .hero-line > span {
+    display: block;
+    transform: translateY(115%);
+    animation: hero-line-in 1s var(--ease) forwards;
+    animation-delay: calc(var(--i) * 90ms + 120ms);
+  }
+
+  .hero-title em {
+    color: var(--rose-text);
+    font-style: normal;
+  }
+
+  @keyframes hero-line-in {
+    to {
+      transform: none;
+    }
+  }
+
+  .hero-sub {
+    max-width: 48ch;
+    margin-top: clamp(20px, 3vw, 32px);
+    color: var(--muted);
+    font-size: clamp(1rem, 1.25vw, 1.18rem);
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: clamp(24px, 3vw, 36px);
+  }
+
+  .hero-visual {
+    position: relative;
+    min-height: clamp(320px, 38vw, 520px);
+  }
+
+  .hero-visual::before {
+    position: absolute;
+    top: -4%;
+    right: -6%;
+    width: 52%;
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    content: '';
+    pointer-events: none;
+  }
+
+  .hero-mark {
+    position: absolute;
+    top: -1.6rem;
+    right: 0;
+    color: var(--muted);
+  }
+
+  .hero-cross {
+    position: absolute;
+    z-index: 4;
+    color: var(--rose-text);
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  .hero-cross--a {
+    top: 18%;
+    left: 4%;
+  }
+
+  .hero-cross--b {
+    right: 8%;
+    bottom: 6%;
+  }
+
+  .hero-shot {
+    position: absolute;
+    padding: 6px;
+    border: 1px solid var(--line-strong);
+    background: var(--wine);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.38);
+    transform: translate3d(
+        calc(var(--dx, 0) * var(--depth, 10) * 1px),
+        calc(var(--dy, 0) * var(--depth, 10) * 1px),
+        0
+      )
+      rotate(var(--rot, 0deg));
+    transition: transform 0.25s linear;
+  }
+
+  .hero-shot :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    border: 1px solid var(--line);
+  }
+
+  .hero-shot figcaption {
+    padding-top: 5px;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hero-shot--a {
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 66%;
+  }
+
+  .hero-shot--b {
+    top: 30%;
+    right: 0;
+    z-index: 3;
+    width: 48%;
+  }
+
+  .hero-shot--c {
+    bottom: 0;
+    left: 10%;
+    z-index: 2;
+    width: 58%;
+  }
+
+  /* ── УСЛУГИ ───────────────────────────────────────────────────────── */
+
+  .services {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 0.85fr;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .service {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: clamp(24px, 3vw, 40px);
+    padding-top: calc(clamp(24px, 3vw, 40px) + var(--offset, 0px));
+    border-left: 1px solid var(--line);
+    transition: background 0.4s var(--ease);
+  }
+
+  .service:first-child {
+    border-left: 0;
+  }
+
+  .service:nth-child(1) {
+    --offset: 0px;
+  }
+
+  .service:nth-child(2) {
+    --offset: clamp(12px, 2vw, 28px);
+  }
+
+  .service:nth-child(3) {
+    --offset: clamp(24px, 4vw, 56px);
+  }
+
+  .service:hover {
+    background: var(--wine);
+  }
+
+  .service-num {
+    color: var(--rose-text);
+  }
+
+  .service-title {
+    font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  }
+
+  .service-text {
+    max-width: 42ch;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .service-tags {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  /* ── ИЗБРАННЫЕ ────────────────────────────────────────────────────── */
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+
+  .featured-main {
+    grid-column: 1 / -1;
+  }
+
+  .featured-cell {
+    grid-column: span 6;
+  }
+
+  .featured-more {
+    margin-top: clamp(24px, 3vw, 36px);
+  }
+
+  /* ── ПОДХОД ───────────────────────────────────────────────────────── */
+
+  .approach-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(32px, 6vw, 88px);
+    align-items: start;
+  }
+
+  .approach-lead {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 2.15rem);
+    line-height: 1.32;
+  }
+
+  .approach-text {
+    max-width: 54ch;
+    margin-top: 1.2rem;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .principles {
+    border-top: 1px solid var(--line);
+  }
+
+  .principles li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.35s var(--ease), padding-left 0.35s var(--ease);
+  }
+
+  .principles li:hover {
+    background: var(--wine);
+    padding-left: 0.6rem;
+  }
+
+  .principle-num {
+    color: var(--rose-text);
+  }
+
+  .principle-text {
+    font-size: 0.98rem;
+  }
+
+  /* ── ЭТАПЫ ────────────────────────────────────────────────────────── */
+
+  .process {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+
+  .process-step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    min-height: 230px;
+    padding: 1.2rem clamp(12px, 1.5vw, 20px) 2rem;
+    border-left: 1px solid var(--line);
+    transition: background 0.35s var(--ease);
+  }
+
+  .process-step:first-child {
+    border-left: 0;
+  }
+
+  .process-step:hover {
+    background: var(--wine);
+  }
+
+  .process-num {
+    color: var(--rose-text);
+  }
+
+  .process-title {
+    margin-top: auto;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    line-height: 1.2;
+  }
+
+  .process-text {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  /* ── АДАПТИВ ──────────────────────────────────────────────────────── */
+
+  @media (max-width: 1100px) {
+    .process {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .process-step:nth-child(4) {
+      border-left: 0;
+    }
+
+    .process-step:nth-child(n + 4) {
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid,
+    .approach-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+      min-height: 380px;
+      margin-top: 1rem;
+    }
+
+    .services {
+      grid-template-columns: 1fr;
+    }
+
+    .service {
+      border-top: 1px solid var(--line);
+      border-left: 0;
+      padding-top: clamp(24px, 3vw, 40px);
+    }
+
+    .service:first-child {
+      border-top: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .featured-cell {
+      grid-column: 1 / -1;
+    }
+
+    .hero-visual {
+      min-height: 320px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .process {
+      grid-template-columns: 1fr;
+    }
+
+    .process-step {
+      min-height: 0;
+      border-top: 1px solid var(--line);
+      border-left: 0;
+    }
+
+    .process-step:first-child {
+      border-top: 0;
+    }
+
+    .process-step:nth-child(4) {
+      border-left: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero-visual {
+      min-height: 280px;
+    }
+
+    .hero-shot--a {
+      width: 74%;
+    }
+
+    .hero-shot--b {
+      width: 52%;
+    }
+
+    .hero-shot--c {
+      width: 62%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-line > span {
+      transform: none;
+      animation: none;
+    }
+
+    .hero-shot {
+      transition: none;
+    }
+  }
+</style>

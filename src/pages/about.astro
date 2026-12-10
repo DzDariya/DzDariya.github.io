@@ -1,0 +1,301 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Обо мне - Дарья Иванова';
+const description =
+  'Как я подхожу к созданию цифровых продуктов: задача, структура, разработка с ИИ-инструментами, проверка и рабочий результат.';
+
+const principles = [
+  {
+    title: 'Логика',
+    text: 'Сценарии должны складываться в понятный путь пользователя, а не в набор разрозненных экранов.',
+  },
+  {
+    title: 'Удобство',
+    text: 'Интерфейс без лишних шагов: человек должен понимать, что делать дальше.',
+  },
+  {
+    title: 'Детали',
+    text: 'Состояния, ошибки, пустые экраны и подсказки продумываются так же, как основной сценарий.',
+  },
+  {
+    title: 'Результат',
+    text: 'Продукт должен работать, а не просто выглядеть работающим.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Дарья Иванова',
+  url: new URL('/about/', Astro.site).href,
+  jobTitle: 'Разработчик цифровых решений с использованием ИИ',
+  sameAs: ['https://github.com/DzDariya', 'https://t.me/darya_f_ivanova'],
+};
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="about theme-paper" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-head">
+        <span class="mono about-index">Обо мне · 01</span>
+        <span class="mono about-meta">Портфолио · 2026</span>
+      </div>
+
+      <h1 class="about-title" id="about-title">
+        <span>Дарья</span>
+        <span class="about-title-offset">Иванова</span>
+      </h1>
+
+      <p class="about-role">Разработчик цифровых решений с использованием ИИ</p>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="about-lead">
+            Разрабатываю сайты, чат-ботов, CRM и внутренние инструменты.
+          </p>
+          <p>
+            Начинаю с задачи, а не с шаблона: разбираюсь, для кого продукт, какие
+            сценарии должны работать и что действительно нужно. Затем проектирую
+            структуру и логику, собираю интерфейс и проверяю результат.
+          </p>
+          <p>
+            Можно прийти с готовым техническим заданием или только с идеей - в любом
+            случае начинаем с разбора задачи.
+          </p>
+
+          <div class="about-ai">
+            <span class="mono about-ai-label">ИИ как инструмент</span>
+            <p>
+              Использую ИИ-инструменты как часть рабочего процесса - они ускоряют
+              разработку. Но постановка задачи, решения, проверка и ответственность за
+              итоговый продукт остаются за мной.
+            </p>
+          </div>
+
+          <p class="about-stack-note mono">
+            Стек каждого проекта описан на его странице.
+          </p>
+        </div>
+
+        <div class="about-side">
+          <figure class="about-portrait">
+            <img
+              src="/images/daria-ivanova.webp"
+              alt="Дарья Иванова"
+              width="864"
+              height="1152"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <span class="mono about-side-label">Что важно</span>
+          <ul class="about-principles">
+            {principles.map((principle, index) => (
+              <li>
+                <span class="mono principle-num">{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <h2 class="principle-title">{principle.title}</h2>
+                  <p class="principle-text">{principle.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="about-actions">
+        <a
+          class="btn btn--primary about-btn"
+          href="https://t.me/darya_f_ivanova"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Обсудить проект <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-arrow about-link" href="/projects/">
+          Смотреть проекты <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about {
+    padding-block: clamp(40px, 6vw, 80px) clamp(64px, 9vw, 120px);
+  }
+
+  .about-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 2rem;
+    justify-content: space-between;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .about-index {
+    color: var(--burgundy);
+  }
+
+  .about-title {
+    display: flex;
+    flex-direction: column;
+    margin-top: clamp(32px, 5vw, 64px);
+    font-family: var(--font-display);
+    font-size: clamp(2.7rem, 9vw, 8.2rem);
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+  }
+
+  .about-title-offset {
+    margin-left: clamp(0px, 12vw, 190px);
+    color: var(--burgundy);
+  }
+
+  .about-role {
+    max-width: 34ch;
+    margin-top: clamp(24px, 3vw, 40px);
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+    line-height: 1.3;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(32px, 6vw, 96px);
+    margin-top: clamp(40px, 6vw, 88px);
+  }
+
+  .about-copy p {
+    max-width: 56ch;
+    color: var(--muted);
+    font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+  }
+
+  .about-copy p + p {
+    margin-top: 1rem;
+  }
+
+  .about-lead {
+    color: var(--ink) !important;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.2vw, 1.9rem) !important;
+    line-height: 1.3;
+  }
+
+  .about-ai {
+    margin-top: 2rem;
+    padding: 1.2rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .about-ai-label {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: var(--burgundy);
+  }
+
+  .about-ai p {
+    color: var(--ink);
+  }
+
+  .about-stack-note {
+    margin-top: 1.6rem;
+    color: var(--muted);
+  }
+
+  .about-side-label {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: var(--burgundy);
+  }
+
+  .about-portrait {
+    max-width: 360px;
+    margin: 0 0 clamp(24px, 3vw, 40px);
+  }
+
+  .about-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+  }
+
+  .about-principles {
+    border-top: 1px solid var(--line);
+  }
+
+  .about-principles li {
+    display: grid;
+    grid-template-columns: 2.4rem 1fr;
+    gap: 0.8rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .principle-num {
+    padding-top: 0.2rem;
+    color: var(--burgundy);
+    font-size: 0.56rem;
+  }
+
+  .principle-title {
+    margin-bottom: 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.2;
+  }
+
+  .principle-text {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    align-items: center;
+    margin-top: clamp(40px, 6vw, 72px);
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .about-btn {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .about-btn::before {
+    background: var(--burgundy);
+  }
+
+  .about-btn:hover {
+    color: var(--paper);
+  }
+
+  .about-link {
+    color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-portrait {
+      max-width: 420px;
+    }
+
+    .about-title-offset {
+      margin-left: 0;
+    }
+  }
+</style>

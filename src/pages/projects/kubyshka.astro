@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectHero from '../../components/ProjectHero.astro';
+import CaseLayout from '../../components/CaseLayout.astro';
+import CaseSection from '../../components/CaseSection.astro';
+import NextProject from '../../components/NextProject.astro';
+import { getProject } from '../../data/projects';
+
+const project = getProject('kubyshka');
+
+const sections = [
+  { id: 'task', label: 'Задача' },
+  { id: 'audience', label: 'Для кого' },
+  { id: 'scenarios', label: 'Сценарии' },
+  { id: 'features', label: 'Возможности' },
+  { id: 'run', label: 'Локальный запуск' },
+  { id: 'status', label: 'Статус' },
+];
+
+const scenarios = [
+  {
+    title: 'Свести общие и личные деньги',
+    text: 'Общая «кубышка» и личные кошельки, остатки и переводы между ними.',
+  },
+  {
+    title: 'Не пропустить платёж',
+    text: 'Предстоящие и просроченные обязательства, регулярные платежи, оплата с выбором кошелька.',
+  },
+  {
+    title: 'Спланировать месяц',
+    text: 'Прогноз регулярных трат и сравнение «факт против плана» по категориям.',
+  },
+  {
+    title: 'Отложить на цель',
+    text: 'Резервирование и целевое использование накоплений без изменения общего объёма денег.',
+  },
+  {
+    title: 'Посмотреть общую картину',
+    text: 'Аналитика по месяцам, предупреждения о превышении бюджета и активность семьи.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: 'Кубышка',
+  description: project.summary,
+  url: new URL('/projects/kubyshka/', Astro.site).href,
+  codeRepository: project.repoUrl,
+  author: { '@type': 'Person', name: 'Дарья Иванова' },
+};
+---
+
+<BaseLayout
+  title="КУБЫШКА - система управления семейным бюджетом | Дарья Иванова"
+  description="Общие и личные кошельки, платежи, план на месяц, цели и аналитика. Node.js, Express, SQLite."
+  ogType="article"
+  schema={schema}
+>
+  <ProjectHero project={project} />
+
+  <CaseLayout sections={sections}>
+    <CaseSection id="task" index="01" title="Задача">
+      <p>{project.task}</p>
+      <p>
+        Общие и личные деньги, платежи и цели живут в одном месте - без отдельных
+        таблиц и потерянных записей.
+      </p>
+    </CaseSection>
+
+    <CaseSection id="audience" index="02" title="Для кого">
+      <p>{project.audience}</p>
+    </CaseSection>
+
+    <CaseSection id="scenarios" index="03" title="Сценарии">
+      <ol class="scenario-list">
+        {scenarios.map((scenario, index) => (
+          <li>
+            <span class="mono scenario-num">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="scenario-title">{scenario.title}</h3>
+              <p class="scenario-text">{scenario.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </CaseSection>
+
+    <CaseSection id="features" index="04" title="Возможности">
+      <ul class="feature-list">
+        {project.features.map((feature, index) => (
+          <li>
+            <span class="mono feature-num">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="feature-title">{feature.title}</h3>
+              <p class="feature-text">{feature.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </CaseSection>
+
+    <CaseSection id="run" index="05" title="Локальный запуск">
+      <ul class="tags" aria-label="Технологии проекта">
+        {project.stack.map((item) => <li class="tag">{item}</li>)}
+      </ul>
+      <p class="run-note">
+        Приложение локальное: запускается на компьютере и работает с собственной базой.
+      </p>
+      <pre class="code-block"><code>{`npm install
+npm start          # http://localhost:3000
+npm run seed:demo  # демонстрационные данные
+npm run start:demo`}</code></pre>
+      <p class="run-hint">
+        Для запуска нужен Node.js. Конкретная минимальная версия не указана: в README и
+        package.json есть расхождение, его нужно сверить отдельно.
+      </p>
+    </CaseSection>
+
+    <CaseSection id="status" index="06" title="Статус">
+      <ul class="status-list">
+        {project.status?.map((item) => <li>{item}</li>)}
+      </ul>
+      <a
+        class="link-arrow status-link"
+        href={project.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Открыть репозиторий <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </CaseSection>
+  </CaseLayout>
+
+  <NextProject slug={project.slug} />
+</BaseLayout>
+
+<style>
+  .scenario-list,
+  .feature-list {
+    display: grid;
+  }
+
+  .scenario-list li,
+  .feature-list li {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    gap: 0.9rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .scenario-list li:first-child,
+  .feature-list li:first-child {
+    padding-top: 0;
+  }
+
+  .scenario-list li:last-child,
+  .feature-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .scenario-num,
+  .feature-num {
+    padding-top: 0.25rem;
+    color: var(--rose-text);
+    font-size: 0.58rem;
+  }
+
+  .scenario-title,
+  .feature-title {
+    margin-bottom: 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    line-height: 1.25;
+  }
+
+  .scenario-text,
+  .feature-text {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .run-note {
+    margin-top: 1.2rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .code-block {
+    margin: 1rem 0 0;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    background: var(--wine);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    line-height: 1.8;
+  }
+
+  .run-hint {
+    margin-top: 0.8rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  .status-list {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .status-list li {
+    position: relative;
+    padding-left: 1.2rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .status-list li::before {
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background: var(--rose);
+    content: '';
+  }
+
+  .status-link {
+    margin-top: 1.6rem;
+  }
+</style>

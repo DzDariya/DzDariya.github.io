@@ -1,0 +1,78 @@
+---
+interface Props {
+  id: string;
+  index: string;
+  title: string;
+}
+
+const { id, index, title } = Astro.props;
+---
+
+<section class="case-section" id={id}>
+  <header class="case-section-head">
+    <span class="mono case-section-index">{index}</span>
+    <h2 class="case-section-title">{title}</h2>
+  </header>
+  <div class="case-section-body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .case-section {
+    padding-block: clamp(36px, 5vw, 64px);
+    border-top: 1px solid var(--line);
+  }
+
+  .case-section:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .case-section-head {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    margin-bottom: 1.4rem;
+  }
+
+  .case-section-index {
+    color: var(--rose-text);
+  }
+
+  .case-section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+    line-height: 1.1;
+  }
+
+  .case-section-body {
+    max-width: 72ch;
+    padding-left: clamp(0px, 2vw, 2.4rem);
+  }
+
+  .case-section-body :global(p) {
+    color: var(--muted);
+  }
+
+  .case-section-body :global(p + p) {
+    margin-top: 0.8rem;
+  }
+
+  .case-section-body :global(strong) {
+    color: var(--paper);
+    font-weight: 500;
+  }
+
+  @media (max-width: 560px) {
+    .case-section-head {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .case-section-body {
+      padding-left: 0;
+    }
+  }
+</style>

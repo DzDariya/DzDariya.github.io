@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectHero from '../../components/ProjectHero.astro';
+import CaseLayout from '../../components/CaseLayout.astro';
+import CaseSection from '../../components/CaseSection.astro';
+import NextProject from '../../components/NextProject.astro';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects
+    .filter((project) => project.kind === 'compact')
+    .map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+
+const sections = [
+  { id: 'task', label: 'Задача' },
+  { id: 'inside', label: 'Что внутри' },
+  { id: 'stack', label: 'Технологии' },
+  ...(project.status ? [{ id: 'status', label: 'Статус' }] : []),
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: project.title,
+  description: project.summary,
+  url: new URL(`/projects/${project.slug}/`, Astro.site).href,
+  codeRepository: project.repoUrl,
+  author: { '@type': 'Person', name: 'Дарья Иванова' },
+};
+---
+
+<BaseLayout
+  title={`${project.title} - ${project.type} | Дарья Иванова`}
+  description={project.summary}
+  ogType="article"
+  schema={schema}
+>
+  <ProjectHero project={project} />
+
+  <CaseLayout sections={sections}>
+    <CaseSection id="task" index="01" title="Задача">
+      <p>{project.task}</p>
+      {project.audience && <p><strong>Для кого:</strong> {project.audience}</p>}
+    </CaseSection>
+
+    <CaseSection id="inside" index="02" title="Что внутри">
+      <ul class="feature-list">
+        {project.features.map((feature, index) => (
+          <li class="feature-item">
+            <span class="mono feature-num">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="feature-title">{feature.title}</h3>
+              <p class="feature-text">{feature.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </CaseSection>
+
+    <CaseSection id="stack" index="03" title="Технологии">
+      <ul class="tags" aria-label="Технологии проекта">
+        {project.stack.map((item) => <li class="tag">{item}</li>)}
+      </ul>
+      {project.note && <p class="project-note">{project.note}</p>}
+    </CaseSection>
+
+    {project.status && (
+      <CaseSection id="status" index="04" title="Статус">
+        <ul class="status-list">
+          {project.status.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </CaseSection>
+    )}
+  </CaseLayout>
+
+  <NextProject slug={project.slug} />
+</BaseLayout>
+
+<style>
+  .feature-list {
+    display: grid;
+    gap: 0;
+  }
+
+  .feature-item {
+    display: grid;
+    grid-template-columns: 2.4rem 1fr;
+    gap: 0.8rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .feature-item:first-child {
+    padding-top: 0;
+  }
+
+  .feature-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .feature-num {
+    padding-top: 0.28rem;
+    color: var(--rose-text);
+    font-size: 0.58rem;
+  }
+
+  .feature-title {
+    margin-bottom: 0.3rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  .feature-text {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .project-note {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--line);
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .status-list {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .status-list li {
+    position: relative;
+    padding-left: 1.2rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .status-list li::before {
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background: var(--rose);
+    content: '';
+  }
+</style>

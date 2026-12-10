@@ -1,0 +1,60 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+  <ol>
+    <li><a href="/">Главная</a></li>
+    {items.map((item, index) => (
+      <li aria-current={index === items.length - 1 ? 'page' : undefined}>
+        {item.href ? <a href={item.href}>{item.label}</a> : <span>{item.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+  }
+
+  .breadcrumbs li {
+    display: flex;
+    gap: 0.55rem;
+    align-items: center;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .breadcrumbs li:not(:last-child)::after {
+    color: var(--rose-text);
+    content: '/';
+  }
+
+  .breadcrumbs a {
+    transition: color 0.3s var(--ease);
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--paper);
+  }
+
+  .breadcrumbs li:last-child {
+    color: var(--paper);
+  }
+</style>

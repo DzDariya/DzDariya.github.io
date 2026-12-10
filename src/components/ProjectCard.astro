@@ -1,0 +1,225 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  variant?: 'default' | 'feature';
+  eager?: boolean;
+}
+
+const { project, variant = 'default', eager = false } = Astro.props;
+const badge = project.badges?.[0];
+const sizes =
+  variant === 'feature'
+    ? '(max-width: 760px) 100vw, 55vw'
+    : '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 40vw';
+---
+
+<article
+  class:list={['project-card', `project-card--${variant}`]}
+  style={`--cols:${project.cols}`}
+  data-project-card
+  data-category={project.category}
+>
+  <a class="card-main" href={`/projects/${project.slug}/`}>
+    <div class="card-media">
+      <Image
+        src={project.cover}
+        alt={project.coverAlt}
+        widths={[480, 720, 960, 1200]}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+      />
+      {badge && <span class="badge card-badge">{badge}</span>}
+    </div>
+    <div class="card-body">
+      <p class="card-type mono">{project.type}</p>
+      <h3 class="card-title">{project.title}</h3>
+      <p class="card-summary">{project.summary}</p>
+      <ul class="tags card-tags" aria-label="Технологии">
+        {project.stack.slice(0, 3).map((item) => <li class="tag">{item}</li>)}
+      </ul>
+      <span class="card-more mono"
+        >Подробнее <span class="card-more-arrow" aria-hidden="true">→</span></span
+      >
+    </div>
+  </a>
+
+  <div class="card-links">
+    <a
+      href={project.repoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mono card-ext">GitHub ↗</a
+    >
+    {project.demoUrl && (
+      <a
+        href={project.demoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mono card-ext">Демо ↗</a
+      >
+    )}
+    {project.installerUrl && (
+      <a
+        href={project.installerUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mono card-ext">Установщик ↗</a
+      >
+    )}
+  </div>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    grid-column: span var(--cols, 4);
+    border: 1px solid var(--line);
+    background: linear-gradient(170deg, rgba(48, 13, 28, 0.85), rgba(36, 24, 32, 0.35) 62%);
+    transition: border-color 0.4s var(--ease);
+  }
+
+  .project-card:hover,
+  .project-card:focus-within {
+    border-color: var(--rose);
+  }
+
+  .card-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .card-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-bottom: 1px solid var(--line);
+    background: var(--wine);
+  }
+
+  .card-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.9s var(--ease);
+  }
+
+  .project-card:hover .card-media :global(img),
+  .project-card:focus-within .card-media :global(img) {
+    transform: scale(1.045);
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+  }
+
+  .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: clamp(16px, 2vw, 24px);
+  }
+
+  .card-type {
+    color: var(--rose-text);
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+    line-height: 1.05;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .project-card:hover .card-title {
+    transform: translateX(4px);
+  }
+
+  .card-summary {
+    max-width: 46ch;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .card-tags {
+    margin-top: 0.2rem;
+  }
+
+  .card-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.8rem;
+    color: var(--paper);
+  }
+
+  .card-more-arrow {
+    transition: transform 0.35s var(--ease);
+  }
+
+  .project-card:hover .card-more-arrow {
+    transform: translateX(5px);
+  }
+
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.8rem clamp(16px, 2vw, 24px);
+    border-top: 1px solid var(--line);
+  }
+
+  .card-ext {
+    color: var(--muted);
+    transition: color 0.3s var(--ease);
+  }
+
+  .card-ext:hover {
+    color: var(--paper);
+  }
+
+  @media (min-width: 961px) {
+    .project-card--feature .card-main {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .project-card--feature .card-media {
+      height: 100%;
+      aspect-ratio: auto;
+      border-right: 1px solid var(--line);
+      border-bottom: 0;
+    }
+
+    .project-card--feature .card-body {
+      justify-content: center;
+      padding: clamp(24px, 3vw, 40px);
+    }
+
+    .project-card--feature .card-title {
+      font-size: clamp(1.9rem, 3vw, 3rem);
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .project-card {
+      grid-column: span 6;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .project-card {
+      grid-column: span 12;
+    }
+  }
+</style>

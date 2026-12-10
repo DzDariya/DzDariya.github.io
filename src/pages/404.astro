@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 - страница не найдена | Дарья Иванова"
+  description="Такой страницы нет. Перейдите на главную или в каталог проектов."
+>
+  <section class="notfound" aria-labelledby="nf-title">
+    <div class="container notfound-inner">
+      <span class="mono nf-index">Ошибка · 404</span>
+      <h1 class="nf-title" id="nf-title">404</h1>
+      <p class="nf-text">
+        Такой страницы нет. Возможно, ссылка устарела или в адресе опечатка.
+      </p>
+      <div class="nf-actions">
+        <a class="btn btn--primary" href="/">На главную</a>
+        <a class="btn btn--ghost" href="/projects/">Все проекты</a>
+      </div>
+      <div class="nf-meta mono">
+        <span>Дарья Иванова · портфолио</span>
+        <span>Сайты · чат-боты · CRM · Mini Apps</span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - var(--header-h));
+    padding-block: clamp(48px, 8vw, 120px);
+  }
+
+  .notfound-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nf-index {
+    color: var(--rose-text);
+  }
+
+  .nf-title {
+    margin-block: 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(7rem, 30vw, 24rem);
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--rose);
+  }
+
+  .nf-text {
+    max-width: 42ch;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 2rem;
+  }
+
+  .nf-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 2rem;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: clamp(48px, 8vw, 100px);
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+</style>

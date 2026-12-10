@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectHero from '../../components/ProjectHero.astro';
+import CaseLayout from '../../components/CaseLayout.astro';
+import CaseSection from '../../components/CaseSection.astro';
+import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
+import NextProject from '../../components/NextProject.astro';
+import { getProject } from '../../data/projects';
+
+const project = getProject('pricemaster');
+
+const sections = [
+  { id: 'task', label: 'Задача' },
+  { id: 'audience', label: 'Для кого' },
+  { id: 'scenarios', label: 'Сценарии' },
+  { id: 'features', label: 'Возможности' },
+  { id: 'interface', label: 'Интерфейс' },
+  { id: 'tech', label: 'Техническая реализация' },
+  { id: 'get', label: 'Как получить' },
+];
+
+const scenarios = [
+  {
+    title: 'Загрузить прайсы',
+    text: 'Несколько CSV/TSV/XLSX: автоопределение разделителя, кодировки и колонок, предпросмотр.',
+  },
+  {
+    title: 'Сопоставить товары',
+    text: 'Артикул → нормализованное название → текстовое сходство с настраиваемым порогом.',
+  },
+  {
+    title: 'Разобрать спорные',
+    text: 'Подтвердить, отклонить, объединить или разделить - решения сохраняются.',
+  },
+  {
+    title: 'Сравнить цены',
+    text: 'Единая таблица: минимум, максимум, разница, процент и выгодный поставщик.',
+  },
+  {
+    title: 'Выгрузить отчёт',
+    text: 'Excel на 4 листа с учётом текущих фильтров: сводка, спорные, без соответствий, исходники.',
+  },
+  {
+    title: 'Вернуться к истории',
+    text: 'Открыть прошлое сравнение, сделать бэкап или восстановить данные из JSON.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Прайс-Мастер',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Windows',
+  description: project.summary,
+  url: new URL('/projects/pricemaster/', Astro.site).href,
+  codeRepository: project.repoUrl,
+  author: { '@type': 'Person', name: 'Дарья Иванова' },
+};
+---
+
+<BaseLayout
+  title="ПРАЙС-МАСТЕР - сравнение прайс-листов поставщиков | Дарья Иванова"
+  description="Настольное Windows-приложение: сопоставление товаров, проверка спорных совпадений, сравнение цен и Excel-отчёт. Данные остаются на компьютере."
+  ogType="article"
+  schema={schema}
+>
+  <ProjectHero project={project} />
+
+  <CaseLayout sections={sections}>
+    <CaseSection id="task" index="01" title="Задача">
+      <p>{project.task}</p>
+      <p>
+        Прайс-листы разных поставщиков отличаются форматом, артикулами и единицами
+        измерения. Приложение приводит их к одной таблице, сохраняя контроль над
+        спорными совпадениями.
+      </p>
+    </CaseSection>
+
+    <CaseSection id="audience" index="02" title="Для кого">
+      <p>{project.audience}</p>
+    </CaseSection>
+
+    <CaseSection id="scenarios" index="03" title="Сценарии">
+      <ol class="scenario-list">
+        {scenarios.map((scenario, index) => (
+          <li>
+            <span class="mono scenario-num">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="scenario-title">{scenario.title}</h3>
+              <p class="scenario-text">{scenario.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </CaseSection>
+
+    <CaseSection id="features" index="04" title="Возможности">
+      <ul class="feature-list">
+        {project.features.map((feature, index) => (
+          <li>
+            <span class="mono feature-num">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="feature-title">{feature.title}</h3>
+              <p class="feature-text">{feature.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </CaseSection>
+
+    <CaseSection id="interface" index="05" title="Интерфейс">
+      <ScreenshotGallery shots={project.gallery} label="Скриншоты интерфейса Прайс-Мастера" />
+    </CaseSection>
+
+    <CaseSection id="tech" index="06" title="Техническая реализация">
+      <div class="tech-grid">
+        <div class="tech-item">
+          <span class="mono tech-label">Стек</span>
+          <p>Electron + Vite, интерфейс на чистом JavaScript, библиотека <code>xlsx</code>, тесты на Vitest.</p>
+        </div>
+        <div class="tech-item">
+          <span class="mono tech-label">Хранение</span>
+          <p>IndexedDB в <code>%APPDATA%\PriceMaster</code>; экспорт отчётов - в <code>Documents\PriceMaster\exports</code>.</p>
+        </div>
+        <div class="tech-item">
+          <span class="mono tech-label">Приватность</span>
+          <p>Файлы, история и настройки остаются на компьютере. Сервер, аккаунты и API не используются.</p>
+        </div>
+        <div class="tech-item">
+          <span class="mono tech-label">Платформа</span>
+          <p>Настольное приложение для Windows. Веб-превью служит только для просмотра интерфейса.</p>
+        </div>
+      </div>
+    </CaseSection>
+
+    <CaseSection id="get" index="07" title="Как получить">
+      <p class="get-note">
+        Готовых бинарников в репозитории нет. Можно собрать приложение самостоятельно
+        по инструкции или запросить установщик Windows в Telegram.
+      </p>
+      <div class="get-links">
+        <a
+          class="get-card"
+          href={project.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="mono get-label">Исходный код</span>
+          <span class="get-title">GitHub</span>
+          <span class="get-arrow mono">Открыть репозиторий ↗</span>
+        </a>
+        <a
+          class="get-card get-card--accent"
+          href={project.installerUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="mono get-label">Установщик для Windows</span>
+          <span class="get-title">Telegram</span>
+          <span class="get-arrow mono">Запросить сборку ↗</span>
+        </a>
+      </div>
+      <p class="get-hint">
+        Это не онлайн-версия приложения: после установки программа работает локально на
+        компьютере.
+      </p>
+    </CaseSection>
+  </CaseLayout>
+
+  <NextProject slug={project.slug} />
+</BaseLayout>
+
+<style>
+  .scenario-list,
+  .feature-list {
+    display: grid;
+  }
+
+  .scenario-list li,
+  .feature-list li {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    gap: 0.9rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .scenario-list li:first-child,
+  .feature-list li:first-child {
+    padding-top: 0;
+  }
+
+  .scenario-list li:last-child,
+  .feature-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .scenario-num,
+  .feature-num {
+    padding-top: 0.25rem;
+    color: var(--rose-text);
+    font-size: 0.58rem;
+  }
+
+  .scenario-title,
+  .feature-title {
+    margin-bottom: 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    line-height: 1.25;
+  }
+
+  .scenario-text,
+  .feature-text {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem 2.4rem;
+  }
+
+  .tech-item {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .tech-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--rose-text);
+  }
+
+  .tech-item p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .tech-item code {
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+  }
+
+  .get-note {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .get-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 1.4rem;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .get-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: clamp(20px, 2.5vw, 28px);
+    background: var(--surface);
+    transition: background 0.35s var(--ease);
+  }
+
+  .get-card:hover {
+    background: var(--wine);
+  }
+
+  .get-card--accent {
+    background: linear-gradient(150deg, rgba(112, 36, 63, 0.4), var(--surface) 75%);
+  }
+
+  .get-label {
+    color: var(--rose-text);
+  }
+
+  .get-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    line-height: 1.1;
+  }
+
+  .get-arrow {
+    margin-top: 0.8rem;
+    color: var(--muted);
+  }
+
+  .get-hint {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 700px) {
+    .tech-grid,
+    .get-links {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

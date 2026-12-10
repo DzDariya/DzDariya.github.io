@@ -1,0 +1,339 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectHero from '../../components/ProjectHero.astro';
+import CaseLayout from '../../components/CaseLayout.astro';
+import CaseSection from '../../components/CaseSection.astro';
+import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
+import NextProject from '../../components/NextProject.astro';
+import { getProject } from '../../data/projects';
+
+const project = getProject('aromatika-crm');
+
+const sections = [
+  { id: 'task', label: 'Задача' },
+  { id: 'audience', label: 'Для кого' },
+  { id: 'scenarios', label: 'Сценарии' },
+  { id: 'features', label: 'Возможности' },
+  { id: 'interface', label: 'Интерфейс' },
+  { id: 'tech', label: 'Техническая реализация' },
+  { id: 'demo', label: 'Попробовать' },
+];
+
+const scenarios = [
+  {
+    title: 'Оформить заказ',
+    text: 'Выбрать позиции из каталога, добавки и формат «в зале / с собой», принять оплату при оформлении.',
+  },
+  {
+    title: 'Взять в работу',
+    text: 'Бариста видит очередь, берёт заказ и распределяет позиции между сотрудниками.',
+  },
+  {
+    title: 'Собрать и выдать',
+    text: 'Статусы проходят путь до выдачи и обновляются у всех сразу, без перезагрузки страницы.',
+  },
+  {
+    title: 'Вернуть или заменить',
+    text: 'Возврат и замена оформляются с согласием клиента и отражаются в финансах.',
+  },
+  {
+    title: 'Проверить день',
+    text: 'Администратор смотрит выручку, возвраты, операции и журнал действий сотрудников.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'АРОМАТИКА CRM',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description: project.summary,
+  url: new URL('/projects/aromatika-crm/', Astro.site).href,
+  sameAs: [project.repoUrl, project.demoUrl],
+  author: { '@type': 'Person', name: 'Дарья Иванова' },
+};
+---
+
+<BaseLayout
+  title="АРОМАТИКА CRM - CRM для кофейни | Дарья Иванова"
+  description="Заказы, рабочая очередь, оплата, роли сотрудников и финансовая информация. Демо и исходники."
+  ogType="article"
+  schema={schema}
+>
+  <ProjectHero project={project} />
+
+  <CaseLayout sections={sections}>
+    <CaseSection id="task" index="01" title="Задача">
+      <p>{project.task}</p>
+      <p>
+        Вместо таблиц и переписки в мессенджере - одно окно, где заказ и его статус
+        видны всем участникам: администратору, официанту и баристе.
+      </p>
+    </CaseSection>
+
+    <CaseSection id="audience" index="02" title="Для кого">
+      <p>{project.audience}</p>
+      <p>
+        Система рассчитана на небольшую кофейню или сеть, где несколько сотрудников
+        работают с заказами одновременно.
+      </p>
+    </CaseSection>
+
+    <CaseSection id="scenarios" index="03" title="Сценарии">
+      <ol class="scenario-list">
+        {scenarios.map((scenario, index) => (
+          <li>
+            <span class="mono scenario-num">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="scenario-title">{scenario.title}</h3>
+              <p class="scenario-text">{scenario.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </CaseSection>
+
+    <CaseSection id="features" index="04" title="Возможности">
+      <ul class="feature-grid">
+        {project.features.map((feature, index) => (
+          <li class="feature-card">
+            <span class="mono feature-num">{String(index + 1).padStart(2, '0')}</span>
+            <h3 class="feature-title">{feature.title}</h3>
+            <p class="feature-text">{feature.text}</p>
+          </li>
+        ))}
+      </ul>
+    </CaseSection>
+
+    <CaseSection id="interface" index="05" title="Интерфейс">
+      <ScreenshotGallery shots={project.gallery} label="Скриншоты интерфейса CRM АРОМАТИКА" />
+    </CaseSection>
+
+    <CaseSection id="tech" index="06" title="Техническая реализация">
+      <div class="tech-grid">
+        <div class="tech-item">
+          <span class="mono tech-label">Стек</span>
+          <p>Node.js 22.5+ (<code>node:sqlite</code>), Express 5, SQLite, SPA на ванильных ES-модулях.</p>
+        </div>
+        <div class="tech-item">
+          <span class="mono tech-label">Обновление данных</span>
+          <p>SSE: изменения статусов приходят всем рабочим местам сразу, без перезагрузки.</p>
+        </div>
+        <div class="tech-item">
+          <span class="mono tech-label">Безопасность</span>
+          <p>Пароли под scrypt-хешем, CSRF-защита, сессии в базе, лимит попыток входа.</p>
+        </div>
+        <div class="tech-item">
+          <span class="mono tech-label">Проверки</span>
+          <p>39 автотестов, включая конкурентное взятие заказа двумя сотрудниками.</p>
+        </div>
+        <div class="tech-item">
+          <span class="mono tech-label">Документация</span>
+          <p>Архитектура, база данных, роли, деплой, тестирование и бэкапы - в <code>docs/</code> репозитория.</p>
+        </div>
+        <div class="tech-item">
+          <span class="mono tech-label">Запуск</span>
+          <p>Миграции применяются автоматически при старте; для локальной работы нужен Node.js.</p>
+        </div>
+      </div>
+    </CaseSection>
+
+    <CaseSection id="demo" index="07" title="Попробовать">
+      <div class="demo-card">
+        <div class="demo-copy">
+          <span class="mono rose">Демо-среда · учебные данные</span>
+          <h3 class="demo-title">Гостевой вход</h3>
+          <p>
+            Доступ открывается по кнопке <strong>«Войти как гость»</strong>. Данные
+            учебные: заказы, сотрудники и суммы вымышлены и могут сбрасываться при
+            деплое.
+          </p>
+          <p class="demo-warn">
+            Бесплатный инстанс Render «засыпает» после простоя. Если демо не
+            открылось сразу - подождите до минуты и обновите страницу.
+          </p>
+        </div>
+        <div class="demo-actions">
+          <a
+            class="btn btn--primary"
+            href={project.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Открыть демо <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a
+            class="btn btn--ghost"
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Исходники на GitHub <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </CaseSection>
+  </CaseLayout>
+
+  <NextProject slug={project.slug} />
+</BaseLayout>
+
+<style>
+  .scenario-list {
+    display: grid;
+  }
+
+  .scenario-list li {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    gap: 0.9rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .scenario-list li:first-child {
+    padding-top: 0;
+  }
+
+  .scenario-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .scenario-num {
+    padding-top: 0.25rem;
+    color: var(--rose-text);
+    font-size: 0.58rem;
+  }
+
+  .scenario-title {
+    margin-bottom: 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    line-height: 1.25;
+  }
+
+  .scenario-text {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: clamp(16px, 2vw, 24px);
+    background: var(--surface);
+    transition: background 0.35s var(--ease);
+  }
+
+  .feature-card:hover {
+    background: var(--wine);
+  }
+
+  .feature-num {
+    color: var(--rose-text);
+    font-size: 0.56rem;
+  }
+
+  .feature-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    line-height: 1.2;
+  }
+
+  .feature-text {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem 2.4rem;
+  }
+
+  .tech-item {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .tech-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--rose-text);
+  }
+
+  .tech-item p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .tech-item code {
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+  }
+
+  .demo-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+    padding: clamp(24px, 3vw, 40px);
+    border: 1px solid var(--line-strong);
+    background:
+      linear-gradient(135deg, rgba(112, 36, 63, 0.28), transparent 62%),
+      var(--wine);
+  }
+
+  .demo-title {
+    margin-block: 0.6rem 0.8rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  }
+
+  .demo-copy p {
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .demo-copy strong {
+    color: var(--paper);
+    font-weight: 500;
+  }
+
+  .demo-warn {
+    margin-top: 0.8rem;
+    padding-top: 0.7rem;
+    border-top: 1px dashed var(--line);
+    font-size: 0.82rem !important;
+  }
+
+  .demo-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: stretch;
+  }
+
+  @media (max-width: 700px) {
+    .feature-grid,
+    .tech-grid,
+    .demo-card {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
