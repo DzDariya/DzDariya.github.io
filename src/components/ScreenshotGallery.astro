@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import DeviceFrame from './DeviceFrame.astro';
 import type { Shot } from '../data/projects';
 
 interface Props {
@@ -12,19 +13,21 @@ const { shots, label } = Astro.props;
 
 <div class="gallery" data-gallery aria-label={label}>
   <div class="gallery-main">
-    {shots.map((shot, index) => (
-      <Image
-        class:list={['gallery-img', { 'is-active': index === 0 }]}
-        src={shot.src}
-        alt={shot.alt}
-        widths={[640, 960, 1280]}
-        sizes="(max-width: 900px) 100vw, 70vw"
-        loading={index === 0 ? 'eager' : 'lazy'}
-        aria-hidden={index !== 0 ? 'true' : undefined}
-        data-index={index}
-      />
-    ))}
-    <span class="gallery-mark mono" aria-hidden="true">INTERFACE / {String(shots.length).padStart(2, '0')}</span>
+    <DeviceFrame device="monitor" className="gallery-monitor">
+      {shots.map((shot, index) => (
+        <Image
+          class:list={['gallery-img', { 'is-active': index === 0 }]}
+          src={shot.src}
+          alt={shot.alt}
+          widths={[640, 960, 1280]}
+          sizes="(max-width: 900px) 100vw, 70vw"
+          loading={index === 0 ? 'eager' : 'lazy'}
+          aria-hidden={index !== 0 ? 'true' : undefined}
+          data-index={index}
+        />
+      ))}
+      <span class="gallery-mark mono" aria-hidden="true">INTERFACE / {String(shots.length).padStart(2, '0')}</span>
+    </DeviceFrame>
   </div>
 
   <div class="gallery-thumbs" role="group" aria-label="Выбор скриншота">
@@ -55,12 +58,17 @@ const { shots, label } = Astro.props;
 
   .gallery-main {
     position: relative;
-    overflow: hidden;
+    display: grid;
     aspect-ratio: 16 / 10;
-    border: 1px solid var(--line-strong);
+    overflow: hidden;
+    place-items: center;
     background:
-      linear-gradient(rgba(48, 13, 28, 0.55), rgba(48, 13, 28, 0.55)),
-      var(--wine);
+      radial-gradient(ellipse 48% 48% at 50% 72%, rgba(112, 36, 63, 0.3), transparent 100%),
+      linear-gradient(145deg, #2a1720, #160d12 84%);
+  }
+
+  .gallery-main :global(.gallery-monitor) {
+    width: 88%;
   }
 
   .gallery-main :global(.gallery-img) {

@@ -6,6 +6,9 @@ export default defineConfig({
   base: '/',
   trailingSlash: 'always',
   integrations: [sitemap()],
+  server: {
+    allowedHosts: ['.e2b.app'],
+  },
   build: {
     format: 'directory',
   },

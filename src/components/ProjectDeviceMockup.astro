@@ -1,0 +1,240 @@
+---
+import { Image } from 'astro:assets';
+import DeviceFrame from './DeviceFrame.astro';
+import type { Project, Shot } from '../data/projects';
+
+interface Props {
+  project: Project;
+  className?: string;
+  eager?: boolean;
+  sizes?: string;
+}
+
+const {
+  project,
+  className = '',
+  eager = false,
+  sizes = '(max-width: 760px) 100vw, 45vw',
+} = Astro.props;
+const screens = project.deviceScreens;
+const monitor: Shot = screens?.monitor ?? {
+  src: project.cover,
+  alt: project.coverAlt,
+  caption: project.title,
+};
+const hasTablet = Boolean(screens?.tablet);
+const hasPhone = Boolean(screens?.phone);
+const isMultiDevice = hasTablet || hasPhone;
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<div
+  class:list={[
+    'project-device-showcase',
+    `project-device-showcase--${project.category}`,
+    isMultiDevice ? 'project-device-showcase--multi' : 'project-device-showcase--single',
+    className,
+  ]}
+  data-device-layout={isMultiDevice ? 'multi' : 'single'}
+>
+  <figure class="showcase-device showcase-device--monitor" style="--depth: 8; --tilt: -2deg">
+    <DeviceFrame device="monitor">
+      <Image
+        class="device-image device-image--monitor"
+        src={monitor.src}
+        alt={monitor.alt}
+        widths={[320, 480, 640, 960, 1280]}
+        sizes={sizes}
+        loading={loading}
+      />
+    </DeviceFrame>
+    <figcaption class="sr-only">Монитор: {monitor.caption}</figcaption>
+  </figure>
+
+  {screens?.tablet && (
+    <figure class="showcase-device showcase-device--tablet" style="--depth: -13; --tilt: 4deg">
+      <DeviceFrame device="tablet">
+        <Image
+          class="device-image device-image--tablet"
+          src={screens.tablet.src}
+          alt={screens.tablet.alt}
+          widths={[240, 360, 480, 640, 800]}
+          sizes="(max-width: 760px) 34vw, 18vw"
+          loading={loading}
+        />
+      </DeviceFrame>
+      <figcaption class="sr-only">Планшет: {screens.tablet.caption}</figcaption>
+    </figure>
+  )}
+
+  {screens?.phone && (
+    <figure class="showcase-device showcase-device--phone" style="--depth: 18; --tilt: -6deg">
+      <DeviceFrame device="phone">
+        <Image
+          class="device-image device-image--phone"
+          src={screens.phone.src}
+          alt={screens.phone.alt}
+          widths={[160, 240, 320, 480]}
+          sizes="(max-width: 760px) 17vw, 9vw"
+          loading={loading}
+        />
+      </DeviceFrame>
+      <figcaption class="sr-only">Телефон: {screens.phone.caption}</figcaption>
+    </figure>
+  )}
+</div>
+
+<style>
+  .project-device-showcase {
+    --showcase-accent: #a64b68;
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse 52% 42% at 50% 67%, rgba(166, 75, 104, 0.23), transparent 100%),
+      linear-gradient(145deg, #2a1720, #160d12 84%);
+  }
+
+  .project-device-showcase::before {
+    position: absolute;
+    top: -21%;
+    right: -5%;
+    z-index: -1;
+    width: 52%;
+    aspect-ratio: 1;
+    border: 1px solid color-mix(in srgb, var(--showcase-accent) 35%, transparent);
+    border-radius: 50%;
+    content: '';
+  }
+
+  .project-device-showcase::after {
+    position: absolute;
+    top: 13%;
+    left: 8%;
+    z-index: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--showcase-accent);
+    box-shadow: 12px 0 0 rgba(232, 217, 204, 0.32), 24px 0 0 rgba(232, 217, 204, 0.16);
+    content: '';
+  }
+
+  .project-device-showcase--systems {
+    --showcase-accent: #c990a4;
+    background:
+      radial-gradient(ellipse 54% 44% at 50% 68%, rgba(112, 36, 63, 0.45), transparent 100%),
+      linear-gradient(145deg, #2c1821, #160d12 86%);
+  }
+
+  .project-device-showcase--sites {
+    --showcase-accent: #d3a988;
+    background:
+      radial-gradient(ellipse 50% 46% at 55% 68%, rgba(211, 169, 136, 0.18), transparent 100%),
+      linear-gradient(145deg, #30211f, #160d12 86%);
+  }
+
+  .project-device-showcase--interactive {
+    --showcase-accent: #b69bc9;
+    background:
+      radial-gradient(ellipse 50% 46% at 52% 68%, rgba(125, 91, 143, 0.28), transparent 100%),
+      linear-gradient(145deg, #251a2a, #160d12 86%);
+  }
+
+  .project-device-showcase--desktop {
+    --showcase-accent: #73a9f7;
+    background:
+      radial-gradient(ellipse 50% 48% at 50% 70%, rgba(39, 112, 172, 0.3), transparent 100%),
+      linear-gradient(145deg, #101d32, #0b111e 86%);
+  }
+
+  .showcase-device {
+    position: absolute;
+    z-index: 1;
+    margin: 0;
+    transform: translate3d(
+        calc(var(--dx, 0) * var(--depth, 8) * 1px),
+        calc(var(--dy, 0) * var(--depth, 8) * 1px),
+        0
+      )
+      rotate(var(--tilt, 0deg));
+    transition: transform 0.35s var(--ease);
+  }
+
+  .showcase-device--monitor {
+    top: 7%;
+    left: 14%;
+    z-index: 1;
+    width: 72%;
+  }
+
+  .showcase-device--tablet {
+    right: 4%;
+    bottom: 8%;
+    z-index: 2;
+    width: 35%;
+  }
+
+  .showcase-device--phone {
+    bottom: 8%;
+    left: 5%;
+    z-index: 3;
+    width: 16.5%;
+  }
+
+  .project-device-showcase--single .showcase-device--monitor {
+    top: 8%;
+    left: 9%;
+    width: 82%;
+  }
+
+  .project-device-showcase--desktop .showcase-device--monitor {
+    top: 7%;
+    left: 8%;
+    width: 84%;
+  }
+
+  .project-device-showcase:hover .showcase-device--monitor {
+    transform: translate3d(
+        calc(var(--dx, 0) * var(--depth, 8) * 1px),
+        calc(var(--dy, 0) * var(--depth, 8) * 1px - 2px),
+        0
+      )
+      rotate(var(--tilt, 0deg));
+  }
+
+  @media (max-width: 700px) {
+    .showcase-device--monitor {
+      top: 8%;
+      left: 12%;
+      width: 76%;
+    }
+
+    .showcase-device--tablet {
+      right: 3%;
+      bottom: 7%;
+      width: 36%;
+    }
+
+    .showcase-device--phone {
+      bottom: 7%;
+      left: 4%;
+      width: 17%;
+    }
+
+    .project-device-showcase--single .showcase-device--monitor {
+      top: 9%;
+      left: 8%;
+      width: 84%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .showcase-device {
+      transition: none;
+    }
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import Breadcrumbs from './Breadcrumbs.astro';
+import ProjectDeviceMockup from './ProjectDeviceMockup.astro';
 import type { Project } from '../data/projects';
 
 interface Props {
@@ -8,6 +8,9 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const deviceCount = project.deviceScreens
+  ? Object.values(project.deviceScreens).filter(Boolean).length
+  : 1;
 ---
 
 <section class="project-hero" aria-labelledby="project-title">
@@ -73,18 +76,15 @@ const { project } = Astro.props;
       </div>
 
       <figure class="project-hero-cover">
-        <div class="project-hero-frame">
-          <Image
-            src={project.cover}
-            alt={project.coverAlt}
-            widths={[640, 960, 1280]}
-            sizes="(max-width: 900px) 100vw, 45vw"
-            loading="eager"
-          />
-        </div>
+        <ProjectDeviceMockup
+          project={project}
+          className="project-hero-mockup"
+          sizes="(max-width: 900px) 100vw, 45vw"
+          eager
+        />
         <figcaption class="mono">
-          <span>{project.slug}.cover</span>
-          <span class="muted">01 / 01</span>
+          <span>{project.slug}.mockup</span>
+          <span class="muted">01 / {String(deviceCount).padStart(2, '0')}</span>
         </figcaption>
       </figure>
     </div>
@@ -163,18 +163,8 @@ const { project } = Astro.props;
     min-width: 0;
   }
 
-  .project-hero-frame {
-    padding: 8px;
+  .project-hero-cover :global(.project-hero-mockup) {
     border: 1px solid var(--line-strong);
-    background: var(--wine);
-  }
-
-  .project-hero-frame :global(img) {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: top center;
-    border: 1px solid var(--line);
   }
 
   .project-hero-cover figcaption {
@@ -192,10 +182,6 @@ const { project } = Astro.props;
 
     .project-hero-cover {
       order: -1;
-    }
-
-    .project-hero-frame :global(img) {
-      aspect-ratio: 16 / 10;
     }
   }
 

@@ -1,15 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Marquee from '../components/Marquee.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ProjectDeviceMockup from '../components/ProjectDeviceMockup.astro';
 import ContactCta from '../components/ContactCta.astro';
 import { featuredProjects, projects } from '../data/projects';
-
-import crmQueue from '../assets/projects/aromatika-crm/queue.png';
-import paletteCover from '../assets/projects/palette-studio/cover.jpg';
-import pmOverview from '../assets/projects/pricemaster/overview.png';
 
 const title = 'Дарья Иванова - разработчик цифровых решений с использованием ИИ';
 const description =
@@ -110,42 +106,15 @@ const schema = {
       </div>
 
       <div class="hero-visual" data-hero-visual aria-hidden="true">
-        <span class="hero-mark mono">01 / 06</span>
+        <ProjectDeviceMockup
+          project={featuredProjects[0]}
+          className="hero-device-showcase"
+          sizes="(max-width: 760px) 72vw, 42vw"
+          eager
+        />
+        <span class="hero-mark mono">01 / 03</span>
         <span class="hero-cross hero-cross--a">+</span>
         <span class="hero-cross hero-cross--b">+</span>
-
-        <figure class="hero-shot hero-shot--a" style="--depth: 16; --rot: -3deg">
-          <Image
-            src={crmQueue}
-            alt=""
-            widths={[420, 640, 860]}
-            sizes="(max-width: 760px) 70vw, 28vw"
-            loading="eager"
-          />
-          <figcaption class="mono">aromatika-crm / queue</figcaption>
-        </figure>
-
-        <figure class="hero-shot hero-shot--b" style="--depth: -11; --rot: 4deg">
-          <Image
-            src={paletteCover}
-            alt=""
-            widths={[320, 480, 640]}
-            sizes="(max-width: 760px) 48vw, 18vw"
-            loading="eager"
-          />
-          <figcaption class="mono">palette-studio / cover</figcaption>
-        </figure>
-
-        <figure class="hero-shot hero-shot--c" style="--depth: 24; --rot: -1deg">
-          <Image
-            src={pmOverview}
-            alt=""
-            widths={[380, 560, 760]}
-            sizes="(max-width: 760px) 60vw, 24vw"
-            loading="eager"
-          />
-          <figcaption class="mono">pricemaster / overview</figcaption>
-        </figure>
       </div>
     </div>
   </section>
@@ -357,23 +326,21 @@ const schema = {
 
   .hero-visual {
     position: relative;
-    min-height: clamp(320px, 38vw, 520px);
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 10;
   }
 
-  .hero-visual::before {
+  .hero-visual :global(.hero-device-showcase) {
     position: absolute;
-    top: -4%;
-    right: -6%;
-    width: 52%;
-    aspect-ratio: 1;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    content: '';
-    pointer-events: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .hero-mark {
     position: absolute;
+    z-index: 5;
     top: -1.6rem;
     right: 0;
     color: var(--muted);
@@ -381,7 +348,7 @@ const schema = {
 
   .hero-cross {
     position: absolute;
-    z-index: 4;
+    z-index: 5;
     color: var(--rose-text);
     font-family: var(--font-mono);
     font-size: 1.1rem;
@@ -396,60 +363,6 @@ const schema = {
   .hero-cross--b {
     right: 8%;
     bottom: 6%;
-  }
-
-  .hero-shot {
-    position: absolute;
-    padding: 6px;
-    border: 1px solid var(--line-strong);
-    background: var(--wine);
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.38);
-    transform: translate3d(
-        calc(var(--dx, 0) * var(--depth, 10) * 1px),
-        calc(var(--dy, 0) * var(--depth, 10) * 1px),
-        0
-      )
-      rotate(var(--rot, 0deg));
-    transition: transform 0.25s linear;
-  }
-
-  .hero-shot :global(img) {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top center;
-    border: 1px solid var(--line);
-  }
-
-  .hero-shot figcaption {
-    padding-top: 5px;
-    overflow: hidden;
-    color: var(--muted);
-    font-size: 0.5rem;
-    letter-spacing: 0.08em;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .hero-shot--a {
-    top: 0;
-    left: 0;
-    z-index: 1;
-    width: 66%;
-  }
-
-  .hero-shot--b {
-    top: 30%;
-    right: 0;
-    z-index: 3;
-    width: 48%;
-  }
-
-  .hero-shot--c {
-    bottom: 0;
-    left: 10%;
-    z-index: 2;
-    width: 58%;
   }
 
   /* ── УСЛУГИ ───────────────────────────────────────────────────────── */
@@ -645,7 +558,6 @@ const schema = {
     }
 
     .hero-visual {
-      min-height: 380px;
       margin-top: 1rem;
     }
 
@@ -669,9 +581,6 @@ const schema = {
       grid-column: 1 / -1;
     }
 
-    .hero-visual {
-      min-height: 320px;
-    }
   }
 
   @media (max-width: 700px) {
@@ -694,32 +603,10 @@ const schema = {
     }
   }
 
-  @media (max-width: 560px) {
-    .hero-visual {
-      min-height: 280px;
-    }
-
-    .hero-shot--a {
-      width: 74%;
-    }
-
-    .hero-shot--b {
-      width: 52%;
-    }
-
-    .hero-shot--c {
-      width: 62%;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .hero-line > span {
       transform: none;
       animation: none;
-    }
-
-    .hero-shot {
-      transition: none;
     }
   }
 </style>

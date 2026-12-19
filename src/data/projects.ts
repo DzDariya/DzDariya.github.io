@@ -43,6 +43,12 @@ export interface Project {
   featured?: boolean;
   /** Ширина карточки в 12-колоночной сетке каталога */
   cols: number;
+  /** Разные экраны одного проекта для композиции из нескольких устройств */
+  deviceScreens?: {
+    monitor: Shot;
+    tablet?: Shot;
+    phone?: Shot;
+  };
   statusLabel: string;
   summary: string;
   lead: string;
@@ -120,6 +126,23 @@ export const projects: Project[] = [
     demoLabel: 'Открыть демо',
     cover: crmDashboard,
     coverAlt: 'Панель CRM АРОМАТИКА: заказы по статусам, финансы дня и последние операции',
+    deviceScreens: {
+      monitor: {
+        src: crmDashboard,
+        alt: 'Главная панель CRM: заказы, финансы и последние операции',
+        caption: 'Главная панель',
+      },
+      tablet: {
+        src: crmQueue,
+        alt: 'Очередь заказов CRM с колонками рабочих статусов',
+        caption: 'Очередь заказов',
+      },
+      phone: {
+        src: crmLogin,
+        alt: 'Экран входа в CRM с гостевым доступом для демонстрации',
+        caption: 'Гостевой вход',
+      },
+    },
     gallery: [
       {
         src: crmQueue,
